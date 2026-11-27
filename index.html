@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramon Rabusa Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal portfolio for hiring managers: confident, plain, first person
+   IDEA a survey map of a career route, projects as stations, legend panels for text
+   PICTURE the route map in the hero: Philippines to Edmonton to an ML analyst role
+   COLOUR land #fbfbf2, sea #bfe3ee, contour brown, ink #13242e, route magenta
+   TYPE Overpass 800 display + Overpass text
+   LAYOUT map full width with a legend panel over its corner; phone: title, map, nav */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123341);--ink:light-dark(#13242e,#e9f1f2);--soft:light-dark(#4b5d66,#a9bcc2);--brown:light-dark(#a8551b,#d7925c);--mag:light-dark(#d6127e,#ff5fae);--panel:light-dark(#ffffff,#10262f);--line:light-dark(#d9d6c4,#24414c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--mag)}
+a:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,5vw,56px)}
+h1 .sub{display:block;font-size:clamp(22px,2.4vw,26px);line-height:1.2;margin-top:8px;color:var(--brown)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+h3{font-size:21px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav b{margin-right:auto;font-weight:800}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--mag)}
+.hero{position:relative;background:var(--sea);padding:0}
+.map{position:relative;height:clamp(520px,66vh,620px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:max(5vw,16px);top:28px;width:min(440px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);padding:22px 24px;box-shadow:6px 6px 0 color-mix(in srgb,var(--brown) 35%,transparent)}
+.legend p{color:var(--soft);margin-top:12px}
+.legend .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:3px solid var(--mag);background:var(--panel);display:inline-block}
+.dot.done{background:var(--mag)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:800;font-size:15px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--mag)}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Overpass,sans-serif}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:18px}
+.fact{border-top:3px solid var(--brown);padding-top:8px}
+.fact strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1}
+.fact span{font-size:14px;color:var(--soft)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px 22px}
+.alt{background:color-mix(in srgb,var(--sea) 45%,var(--bg))}
+.case{border-top:1px solid var(--line)}
+.case header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:18px}
+.case header .meta{color:var(--soft);font-size:15px}
+.stn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mag);color:#fff;font-weight:800;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{font-size:13.5px;padding:3px 10px;border:1px solid var(--line);background:var(--panel)}
+dl{margin:0}
+dt{font-weight:800;margin-top:14px}
+dd{margin:2px 0 0}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.bar{height:24px;background:color-mix(in srgb,var(--sea) 70%,var(--bg))}
+.bar i{display:block;height:100%;background:var(--soft)}
+.bar.win i{background:var(--mag)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;color:var(--soft);margin-top:10px}
+.route{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 4px;padding:0;list-style:none}
+.route li{position:relative;flex:1 1 9em;padding:28px 10px 6px 0;font-size:14.5px}
+.route li::before{content:"";position:absolute;top:10px;left:0;right:0;height:4px;background:var(--mag)}
+.route li::after{content:"";position:absolute;top:3px;left:0;width:18px;height:18px;border-radius:50%;background:var(--panel);border:4px solid var(--mag)}
+.route li b{display:block;font-size:15.5px}
+.loop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:s}
+.loop div{border:2px solid var(--brown);padding:12px 14px;background:var(--panel);font-size:15px}
+.loop div b{display:block}
+.clusters{display:grid;gap:8px}
+.cl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;font-size:15px;align-items:center}
+.cl .bar{height:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:800}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.course{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.course .code{font-weight:800;color:var(--brown);white-space:nowrap}
+.course h3{margin:2px 0 6px;font-size:18px}
+.course p{font-size:15px;margin:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+footer{background:var(--ink);color:var(--bg)}
+footer a{color:var(--bg)}
+footer .btn{border-color:var(--bg);color:var(--bg)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1239px){.map{height:auto;display:flex;flex-direction:column}.legend{order:-1}.map svg{position:relative;display:block;height:480px}.legend{position:relative;left:auto;top:auto;width:auto;margin:0;box-shadow:none;border-inline:0;border-top:0}}
+@media(max-width:600px){nav b{width:100%}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:800;font-size:13px;color:var(--soft)}.row{grid-template-columns:6em minmax(0,1fr) 3.4em}.cl{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#tok{transition:opacity .3s}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+<b>Ramon Rabusa</b>
+<a href="#about">About</a>
+<a href="#work">Projects</a>
+<a href="#responsible">Responsible AI</a>
+<a href="#courses">Coursework</a>
+<a href="#skills">Skills</a>
+<a href="#next">Reflection</a>
+<a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero">
+<div class="map">
+<svg id="map" role="img" aria-label="Route map of Ramon Rabusa's career, from a computer science degree at Asia Pacific College in the Philippines and an internship at QBE GSSC, through six years of data analytics, to the NorQuest ML diploma and four projects, ending at an ML analyst role in Alberta"></svg>
+<div class="legend">
+<h1>Ramon Rabusa<span class="sub">Data analyst, building toward machine learning</span></h1>
+<p>Six years turning messy operational data into decisions, now trained to build and deploy the models too. I want to work where someone has to explain a model to the people who'll live with its answer.</p>
+<div class="key"><span><i class="dot done"></i> Done</span><span><i class="dot"></i> In progress / next</span></div>
+<div class="btns"><a class="btn main" href="#work">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="about"><div class="wrap grid2">
+<div>
+<h2>I've spent my career on the business side of the data</h2>
+<p>I started with a BS in Computer Science, specializing in Software and Systems, from Asia Pacific College in Makati City (2017). In my final year I interned at QBE's Group Shared Services Centre (GSSC) in Bonifacio Global City as a Knowledge Management Specialist, where I ran the team's SharePoint knowledge base so people could actually find what they needed.</p>
+<p>After graduating I joined Shearwater Health's nurse recruitment unit, which brings internationally educated nurses to work in U.S. hospitals, as a Junior Data Analyst. Over six years I worked my way up to Lead Data Analyst. I ran the team's data, including nurses' personal records and immigration case data, managed our TrackVia system, and built Zapier automations for the team's processes. Most of the job was sitting between the people asking questions and the data that could answer them. I built Power BI dashboards that tracked the team's KPIs and showed our forecasted numbers, which the team used to plan hiring, nurse arrivals and deployment timelines.</p>
+<p>What I kept running into was the ceiling of descriptive reporting. I could tell people what happened, but not what was likely to happen next, or which lever to pull. So I moved to Edmonton and enrolled in NorQuest's Machine Learning Analyst diploma, finishing in May 2027.</p>
+<p>The roles I'm aiming for are ML Analyst, Analytics Engineer or Decision Intelligence Analyst, in teams that need someone who can build the model <em>and</em> sit down with a manager to explain what it can't do. Healthcare, energy and public-sector work interest me most, because the stakes make careful modelling matter.</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">At a glance</h3>
+<div class="facts">
+<div class="fact"><strong>6+ yrs</strong><span>data analytics, junior to lead</span></div>
+<div class="fact"><strong>4</strong><span>applied ML projects, two with real clients</span></div>
+<div class="fact"><strong>240K</strong><span>service records segmented for GO Auto</span></div>
+<div class="fact"><strong>May 2027</strong><span>ML Analyst diploma, NorQuest</span></div>
+</div>
+<h3>How I like to work</h3>
+<p>I start with one business question and let it decide the features, the model and the deliverable. I'd rather report an honest limitation than a flattering metric.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap">
+<h2>Projects</h2>
+<p>Four projects, each picked to show a different part of the job: talking with a client, segmenting customers, being honest about a forecast, and shipping a model as a service. Code lives on <a href="https://github.com/rbrabusa">my GitHub</a>; this page is about the thinking.</p>
+
+<article class="case band" style="padding-inline:0">
+<header><span class="stn">1</span><h3 style="margin:0">Revolving Fund Simulator for a green energy co-op</h3><span class="meta">CMPT 3835 · client: Bow Valley Green Energy Cooperative · Fall 2026, in progress</span></header>
+<div class="grid2">
+<div><dl>
+<dt>The problem</dt><dd>BVGEC wants to fund solar installs on social housing, then use the savings that come back to fund the next one. Their model lives in an Excel workbook. The question we settled on: how many years does one project take to pay enough back into the fund to start another, and how does that change if the panels produce more or less than expected?</dd>
+<dt>How we got there</dt><dd>Our first scope (an SDG impact calculator plus site tiering) didn't hold up. Our instructor pushed back that it had no real ML value, and she was right. We went back to the client's list of opportunities, picked the Social Housing Revolving Fund Tool, and rewrote the charter around one scenario. That pivot taught me more about problem framing than any lecture.</dd>
+<dt>What I did</dt><dd>I built the feature engineering section of our notebook: joining ECCC historical weather (temperature, precipitation, snow) and NASA POWER solar irradiance to City of Calgary solar production data. Now I'm building the Streamlit app, where a board member can change the seed fund, fund share, dividend, investor start year, grant and price escalation and watch the payback timeline move. We're also working with Finance students on the money side.</dd>
+<dt>Communication</dt><dd>Client meeting to gather needs, weekly check-ins with our instructor, a presented EDA ("A Revolving Fund Estimator") that we reframed after peer feedback to lead with the social and climate benefit.</dd>
+</dl>
+<ul class="tags"><li>Linear regression</li><li>Feature engineering</li><li>Streamlit</li><li>ECCC + NASA POWER</li><li>Client discovery</li></ul></div>
+<div class="panel">
+<h3 style="margin-top:0">The loop the app simulates</h3>
+<div class="loop">
+<div><b>1. Fund</b>Seed money plus grants</div>
+<div><b>2. Install</b>Solar on a social housing building</div>
+<div><b>3. Produce</b>Predicted from weather and irradiance</div>
+<div><b>4. Repay</b>Savings flow back until the next project is affordable</div>
+</div>
+<p class="cap">The model predicts step 3. Everything else is the client's financial logic, which we kept transparent on purpose. Linear regression was a deliberate choice: the co-op's board needs to see why a number moved.</p>
+</div>
+</div>
+</article>
+
+<article class="case band" style="padding-inline:0">
+<header><span class="stn">2</span><h3 style="margin:0">Loyalty segmentation for a seven-dealership network</h3><span class="meta">CMPT 3830 · work-integrated project with GO Auto · Team ALPACA</span></header>
+<div class="grid2">
+<div><dl>
+<dt>The problem</dt><dd>GO Auto runs a loyalty card across seven Edmonton dealerships and wanted to know if it was actually changing customer behaviour. We had about 240,000 service transactions from 2020 to 2024.</dd>
+<dt>What I did</dt><dd>I led the ML implementation and statistical analysis. I compared K-Means, GMM and DBSCAN, used the elbow method and silhouette analysis to settle on five clusters, and helped build the Streamlit app and Power BI dashboard. Because K-Means can't run in Power Query, I wrote a rule-based version of the segments for the dashboard. It matched the K-Means labels 95.7% of the time.</dd>
+<dt>What we found</dt><dd>Loyal customers don't spend more per visit. They're worth more because they come back more often. That changed the recommendation from "push premium services" to "move everyday customers up the loyalty ladder."</dd>
+<dt>The mistake I learned from</dt><dd>Early on, frequency encoding flipped the meaning of the loyalty tier, so non-loyal customers got the highest value. Switching to ordinal encoding fixed it. Now I check every ordered feature by hand before it goes near a model.</dd>
+</dl>
+<ul class="tags"><li>K-Means</li><li>GMM</li><li>DBSCAN</li><li>Random Forest</li><li>Streamlit</li><li>Power BI</li></ul></div>
+<div class="panel">
+<h3 style="margin-top:0">K-Means separated customers best</h3>
+<div class="rows" id="sil"></div>
+<p class="cap">Silhouette score, higher is better. DBSCAN scored close but labelled too many customers as noise to be useful.</p>
+<h3>Five segments, one growth path</h3>
+<div class="clusters">
+<div class="cl"><b>Everyday local</b><span>Regular service, rarely scan the card</span></div>
+<div class="cl"><b>Engaged local</b><span>Scan about a quarter of visits, spend a bit more</span></div>
+<div class="cl"><b>Loyalty-driven</b><span>Scan on roughly three of four visits</span></div>
+<div class="cl"><b>Big repair</b><span>Rare, very high spend, almost no loyalty use</span></div>
+<div class="cl"><b>Destination</b><span>Travel farthest, above-average spend</span></div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="case band" style="padding-inline:0">
+<header><span class="stn">3</span><h3 style="margin:0">Forecasting industrial emissions, and saying when not to</h3><span class="meta">CMPT 2400 + CMPT 3150 · NPRI data for an ECCC audience · Team Data Sandbox, EnviroPredict</span></header>
+<div class="grid2">
+<div><dl>
+<dt>The problem</dt><dd>Could we predict pollutant releases from Canadian facilities up to five years out, to help with environmental policy planning? The National Pollutant Release Inventory gave us 23 years (2000 to 2022) and over 900,000 records across oil sands, mining, manufacturing, power and sewage treatment.</dd>
+<dt>What I did</dt><dd>In CMPT 2400 I worked on cleaning, outlier handling and feature engineering: lag features, rolling statistics and temporal markers, with different scalers for different feature types. In the follow-up EnviroPredict project I built the comparison models (Linear Regression and Decision Tree) against our Random Forest, and helped restructure the final presentation around what the client needed to hear.</dd>
+<dt>The honest result</dt><dd>The models learned history well, but five-year forecasts weren't reliable. Emissions swing with oil prices, policy and the economy. Instead of overselling a number, we recommended scenario-based planning that brings in those outside drivers. I'm prouder of that conclusion than I would be of a high R².</dd>
+</dl>
+<ul class="tags"><li>Time series features</li><li>Random Forest</li><li>Isolation Forest</li><li>scikit-learn</li><li>Plotly</li></ul></div>
+<div class="panel">
+<h3 style="margin-top:0">Decisions that came from domain knowledge</h3>
+<ul class="route" style="flex-direction:column">
+<li><b>Keep the giants</b>Oil sands sites emit 100 to 1000 times more than a typical facility. They're real, not errors, so we kept them.</li>
+<li><b>One unit</b>Everything converted to kilograms across seven orders of magnitude.</li>
+<li><b>Flag, don't invent</b>Missing facility metadata got indicator columns, not imputed locations.</li>
+<li><b>Split by time</b>Chronological train and test splits, so the model never sees the future.</li>
+</ul>
+</div>
+</div>
+</article>
+
+<article class="case band" style="padding-inline:0">
+<header><span class="stn">4</span><h3 style="margin:0">From notebook to deployed service</h3><span class="meta">CMPT 2500 MLOps · Team Crane · Fall 2026</span></header>
+<div class="grid2">
+<div><dl>
+<dt>The problem</dt><dd>Predict whether a dealership service customer will come back, then treat the model like real software: versioned, tracked, tested and deployed.</dd>
+<dt>What I did</dt><dd>I wrote the preprocessing and training scripts, set up DVC to version our raw and processed data with a DagsHub remote, ran and compared experiments in MLflow, worked on the REST API, and owned the GitHub Actions CI/CD workflow for our Cloud Run deployment. We tracked everything as tickets on a shared Jira board.</dd>
+<dt>Why it matters</dt><dd>A model nobody can rerun isn't much use to a business. This course is where I stopped thinking of a notebook as the finished product.</dd>
+</dl>
+<ul class="tags"><li>DVC</li><li>MLflow</li><li>DagsHub</li><li>REST API</li><li>GitHub Actions</li><li>Cloud Run</li></ul></div>
+<div class="panel">
+<h3 style="margin-top:0">The pipeline I helped build</h3>
+<ul class="route">
+<li><b>Data</b>versioned with DVC</li>
+<li><b>Train</b>scripts + MLflow runs</li>
+<li><b>Serve</b>REST API</li>
+<li><b>Ship</b>CI/CD to Cloud Run</li>
+</ul>
+</div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="responsible"><div class="wrap">
+<h2>Responsible AI, project by project</h2>
+<p>At Shearwater I looked after nurses' personal and immigration data, where a wrong field or a careless share could delay someone's green card or expose their private details. That's where I learned to treat privacy and data quality as part of the job, not an afterthought. These are the risks I ran into in my ML projects and what we did about them.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Project</th><th>Risk</th><th>What we did</th></tr></thead>
+<tbody>
+<tr><td>Revolving Fund</td><td>Board members trusting a single payback number. Some roof data had to be synthetic.</td><td>Interpretable linear model, sliders that show a range of outcomes, synthetic data labelled as synthetic.</td></tr>
+<tr><td>GO Auto</td><td>Encoding that silently reversed a feature's meaning. Customer data from a real business.</td><td>Ordinal encoding checked by hand, named segments a manager could question, no customer-level detail shared outside the team.</td></tr>
+<tr><td>NPRI forecasting</td><td>Policy decisions resting on a forecast the data couldn't support.</td><td>Reported the limitation plainly and recommended scenarios over point forecasts. Kept true outliers instead of "cleaning" them away.</td></tr>
+<tr><td>Team Crane</td><td>Results nobody could reproduce or audit.</td><td>Versioned data, logged experiments, automated tests before deploy.</td></tr>
+</tbody></table></div>
+<p class="cap">Course readings that shaped this: Gebru et al.'s Datasheets for Datasets, Molnar's Interpretable Machine Learning, and the NIST Cybersecurity Framework.</p>
+</div></section>
+
+<section class="band alt" id="courses"><div class="wrap">
+<h2>What each course added</h2>
+<p>The projects above came out of my NorQuest courses, built on the degree I finished in 2017. Here's the thread through all of them.</p>
+<div class="courses" id="clist"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<h2>Tools, and what I use them for</h2>
+<div class="skills">
+<div class="panel"><h3 style="margin-top:0">Modelling</h3><p>Python, pandas, scikit-learn and NumPy for regression, trees, Random Forest, SVMs, K-Means, GMM and DBSCAN. I've implemented linear and logistic regression from scratch to understand what the library hides.</p></div>
+<div class="panel"><h3 style="margin-top:0">Telling the story</h3><p>Power BI for managers who live in dashboards, Streamlit when they need to play with inputs, Plotly and seaborn for exploration, PowerPoint for the meeting.</p></div>
+<div class="panel"><h3 style="margin-top:0">Shipping it</h3><p>Git and GitHub, DVC, MLflow, DagsHub, REST APIs, GitHub Actions and Google Cloud Run. Jupyter and Colab for exploration, scripts for anything that has to run twice.</p></div>
+<div class="panel"><h3 style="margin-top:0">Running team systems</h3><p>TrackVia as the team's system of record, Zapier automations between tools, SharePoint knowledge bases, and handling sensitive personal and immigration data with care.</p></div>
+<div class="panel"><h3 style="margin-top:0">Working with people</h3><p>Requirements gathering, customer interviews, Business Model and Value Proposition Canvases, Jira, and translating model metrics into what they mean for the business.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap grid2">
+<div>
+<h2>What I've learned, and what's next</h2>
+<p>The biggest shift for me has been from "can I build this model?" to "should this be a model at all?" The BVGEC pivot and the NPRI forecasts both taught me that the most useful thing I can give a client is sometimes a clear no, with a better question attached.</p>
+<p>I've also learned I do my best work with a deadline and a team counting on me. In group projects I've pushed myself to step up early instead of waiting to be asked, and to set my own preferences aside when the team needed a decision.</p>
+<p>Next time I'd lock down the problem statement with the client before touching data, and I'd write the data checks (like that loyalty encoding) as tests from day one.</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">Where I'm headed</h3>
+<ul class="route" style="flex-direction:column">
+<li><b>Winter 2027</b>Looking for a co-op placement with an Alberta employer</li>
+<li><b>2027</b>Microsoft PL-300 (Power BI), then AZ-900 to close my cloud gap</li>
+<li><b>May 2027</b>Graduate, ML Analyst Diploma</li>
+<li><b>After</b>An ML or decision analytics role where I translate between models and the people using them</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="ai"><div class="wrap">
+<h2 style="font-size:26px">How I used generative AI here</h2>
+<p>I used Claude to help organise my project notes into this page's structure, draft section text and write the HTML and CSS. I rewrote the text in my own words, checked every number against my project files, and I can walk through any project or result on this page myself. No client data or confidential material was shared with the tool.</p>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap grid2">
+<div>
+<h2>Let's talk</h2>
+<p>I'm in Edmonton and open to co-op, entry-level ML and analytics roles across Alberta. If you've got a messy question and data that might answer it, I'd like to hear about it.</p>
+</div>
+<div class="btns" style="align-content:start">
+<a class="btn" href="https://www.linkedin.com/in/ramonrabusa/">LinkedIn</a>
+<a class="btn" href="https://github.com/rbrabusa">GitHub</a>
+<a class="btn" href="resume.pdf">Résumé (PDF)</a>
+</div>
+</div></footer>
+
+<script>
+{
+const courses=[
+["CMPT 2150","Technology Business Strategy","With Group Finch I mapped Lime Micromobility on a Business Model Canvas and Value Proposition Canvas, ran customer interviews and pulled the team's findings together."],
+["CMPT 2400","Data Preparation and Analytics","NPRI cleaning, outlier strategy and time-series feature engineering. Where I learned that domain knowledge beats default cleaning rules."],
+["CMPT 3150","Machine Learning I","EnviroPredict comparison models, bias-variance and regularisation experiments, and presenting to a client-style audience."],
+["CMPT 3830","ML Work-Integrated Project I","GO Auto loyalty segmentation: my first real client, and the source of my favourite mistake."],
+["CMPT 3520","Machine Learning II","Logistic regression and SVMs from the maths up, kernels, and a team computer vision project counting LEGO pieces."],
+["CMPT 2500","MLOps","Data versioning, experiment tracking, APIs and CI/CD with Team Crane."],
+["CMPT 3835","ML Work-Integrated Project II","The BVGEC Revolving Fund Simulator, plus this portfolio."],
+["MATH 1001 + 1205","Calculus and Linear Algebra","The gradients and matrices underneath every model above."],
+["Asia Pacific College","BS Computer Science, Software and Systems (2017)","My foundation, in Makati City: predictive analytics, modelling and simulation, information security, software quality and IT project management, two applied projects, and two internship terms at QBE GSSC in BGC."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('clist').innerHTML=courses.map(c=>`<div class="course"><span class="code">${esc(c[0])}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div>`).join('');
+
+const sil=[["K-Means",0.527],["DBSCAN",0.484],["GMM",0.444]];
+document.getElementById('sil').innerHTML=sil.map((d,i)=>`<div class="row"><span>${d[0]}</span><div class="bar${i?'':' win'}"><i style="width:${(d[1]/0.6*100).toFixed(1)}%"></i></div><b>${d[1].toFixed(3)}</b></div>`).join('');
+
+const stops=[
+{t:"BS Computer Science",s:"Asia Pacific College",d:1},
+{t:"QBE GSSC intern",s:"Knowledge Management",d:1},
+{t:"Jr. Data Analyst",s:"Shearwater Health",d:1},
+{t:"Lead Data Analyst",s:"6+ years",d:1},
+{t:"NorQuest diploma",s:"Edmonton",d:1},
+{t:"GO Auto",s:"segmentation",d:1},
+{t:"NPRI forecasting",s:"emissions",d:1},
+{t:"Team Crane",s:"MLOps",d:0},
+{t:"BVGEC simulator",s:"client project",d:0},
+{t:"ML Analyst role",s:"Alberta",d:0}
+];
+const s=document.getElementById('map');
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const narrow=W<1239;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let g='';
+// land masses and contours
+const cx=W*0.62,cy=H*0.55;
+for(let k=0;k<9;k++){const rx=W*(0.62-k*0.055),ry=H*(0.5-k*0.045);if(rx<20||ry<20)break;
+let p='';for(let a=0;a<=24;a++){const th=a/24*Math.PI*2;const j=1+0.07*Math.sin(th*3+k)+0.04*Math.cos(th*5-k);const x=cx+Math.cos(th)*rx*j,y=cy+Math.sin(th)*ry*j;p+=(a?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+g+=`<path d="${p}Z" fill="${k?'none':'var(--bg)'}" stroke="var(--brown)" stroke-opacity="${k?0.35:0.6}" stroke-width="${k?1:1.6}"/>`}
+for(let i=0;i<40;i++){const x=rnd()*W,y=rnd()*H;g+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.4" fill="var(--brown)" opacity=".25"/>`}
+// station positions
+let pts;
+if(narrow){const top=36,bot=H-44;pts=stops.map((d,i)=>{const t=i/(stops.length-1);return[W*(W<600?0.16:0.3)+Math.sin(t*Math.PI*2)*W*0.08,top+t*(bot-top)]})}
+else{const left=Math.max(W*0.42,Math.max(W*0.05,16)+530),right=W-60,top=70,bot=H-60;pts=stops.map((d,i)=>{const t=i/(stops.length-1);const x=left+t*(right-left);const y=bot-(bot-top)*(0.2+0.3*t);return[x,y]})}
+let path='';pts.forEach((p,i)=>{path+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)});
+const lastDone=stops.findLastIndex?stops.findLastIndex(d=>d.d):5;
+let solid='';pts.slice(0,lastDone+1).forEach((p,i)=>{solid+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)});
+g+=`<path d="${path}" fill="none" stroke="var(--mag)" stroke-width="4" stroke-dasharray="8 8" stroke-linejoin="round"/>`;
+g+=`<path d="${solid}" fill="none" stroke="var(--mag)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
+pts.forEach((p,i)=>{const d=stops[i];const last=i===stops.length-1;
+g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${last?11:8}" fill="${d.d?'var(--mag)':'var(--panel)'}" stroke="var(--mag)" stroke-width="4"/>`;
+let tx,ty,anc;
+if(narrow){tx=p[0]+18;ty=p[1]+5;anc='start'}
+else{const up=i%2===0;tx=p[0];ty=up?p[1]-38:p[1]+30;anc='middle';if(i===stops.length-1){anc='end';tx=p[0]+10;ty=p[1]+32}}
+g+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="14" font-weight="800" fill="var(--ink)">${d.t}</text>`;
+g+=`<text x="${tx}" y="${ty+16}" text-anchor="${anc}" font-size="13" fill="var(--soft)">${d.s}</text>`});
+// compass
+if(!narrow){g+=`<g transform="translate(${W-48},${H-44})"><circle r="18" fill="var(--panel)" stroke="var(--brown)"/><path d="M0-14L5 0L0 14L-5 0Z" fill="var(--brown)"/><text y="-22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--brown)">N</text></g>`}
+s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
